@@ -113,7 +113,7 @@ export function AdminScreen() {
         <p className="text-sm text-muted-foreground">Solo se agregan registros; nadie puede editarlos ni borrarlos.</p>
         <ul className="mt-3 max-h-96 divide-y overflow-auto">
           {d.audit.map((a) => (
-            <li key={a.id} className="grid grid-cols-[4rem_7.5rem_minmax(0,1fr)] gap-3 py-2.5 text-sm">
+            <li key={a.id} className="grid grid-cols-[6rem_7.5rem_minmax(0,1fr)] gap-3 py-2.5 text-sm">
               <span className="num text-muted-foreground">{clock(a.at)}</span>
               <span className="font-semibold">{AUDIT_LABEL[a.kind]}</span>
               <span className="min-w-0">{a.detail} <span className="text-muted-foreground">· {staffName(d, a.by)}</span></span>
