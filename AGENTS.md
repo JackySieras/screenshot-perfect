@@ -28,3 +28,13 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Domain folders: each module lives in `src/features/<module>/`; `src/routes/` holds only thin route files (guard + head + screen). Why: per-role code splitting and one place per domain.
+- All restaurant data changes go through `dispatch(event)` (`src/features/core/store.ts`) and `applyEvent` (`reducer.ts`); never mutate the store from a screen. Why: one comanda must update floor, stations, stock and cash atomically, and events are what a server channel will carry.
+- Business math is pure and lives in `src/features/core/logic.ts`, covered by `src/test/brasaos-rules.test.ts`. Why: cash and stock rules must be testable without UI.
+- Role access is defined only in `src/features/auth/roles.ts`; every route calls `guard(path)` in `beforeLoad`. Why: one matrix for nav, redirects and guards.
+- Zustand selectors return stored references only; filter/map in the component. Why: derived arrays in a selector loop forever in Zustand 5.
+- Example-data stage: session and data are in memory by the user's choice; do not add browser storage. Real data goes to Lovable Cloud when requested.
+- Colours come from tokens in `src/styles.css`; destructive actions use `danger-zone`, never the brand orange/crimson. Numbers use the `num` utility.
